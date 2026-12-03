@@ -1,0 +1,33 @@
+package school.sptech.provider.catalogo;
+
+import java.util.List;
+import java.util.stream.Stream;
+import org.junit.jupiter.api.extension.ExtensionContext;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.ArgumentsProvider;
+import school.sptech.factory.CatalogoFactory;
+import school.sptech.factory.DlcFactory;
+import school.sptech.factory.JogoFactory;
+import school.sptech.factory.PlataformaFactory;
+public class CalcularPrecoTotalProvider implements ArgumentsProvider {
+
+    @Override
+    public Stream<? extends Arguments> provideArguments(ExtensionContext extensionContext)
+          throws Exception {
+        CatalogoFixture f = new CatalogoFixture();
+
+        Object c1 = CatalogoFactory.build(List.of());
+        Object c2 = CatalogoFactory.build(List.of(f.g1));
+        Object c3 = CatalogoFactory.build(List.of(f.g1, f.g2));
+        Object c4 = CatalogoFactory.build(List.of(f.g3, f.g5));
+        Object c5 = CatalogoFactory.build(List.of(f.g1, f.g2, f.g3, f.g4, f.g5, f.g6, f.g7, f.g8, f.g9));
+
+        return Stream.of(
+              Arguments.of(c1, 0.0, "Catálogo vazio"),
+              Arguments.of(c2, 199.90, "Catálogo com um jogo"),
+              Arguments.of(c3, 449.80, "Catálogo com dois jogos"),
+              Arguments.of(c4, 120.98, "Catálogo com dois jogos baratos"),
+              Arguments.of(c5, 1697.58, "Catálogo com nove jogos")
+        );
+    }
+}
