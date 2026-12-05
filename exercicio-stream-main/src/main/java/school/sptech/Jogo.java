@@ -19,11 +19,21 @@ public class Jogo {
     }
 
     public void adicionarPlataforma(Plataforma plataforma) {
-        return;
+        this.plataformas.add(plataforma);
     }
 
     public Boolean ehExclusivo() {
-        return null;
+        if (this.plataformas.isEmpty()) {
+            return false;
+        }
+
+        String empresa = this.plataformas.getFirst().getEmpresa();
+
+        List<Plataforma> diferentes = this.plataformas.stream()
+                .filter(plataforma -> !plataforma.getEmpresa().equalsIgnoreCase(empresa))
+                .toList();
+
+        return diferentes.isEmpty();
     }
 
     public String getNome() {
