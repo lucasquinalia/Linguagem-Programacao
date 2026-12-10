@@ -1,6 +1,7 @@
 package school.sptech;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 public class Catalogo {
@@ -162,37 +163,38 @@ public class Catalogo {
     }
 
     public List<String> top3EmpresasQueMaisTemJogos() {
-        List<String> empresas = new ArrayList<>();
-        List<Long> quantidadeJogos = new ArrayList<>();
+        List<Desenvolvedora> desenvolvedoras = new ArrayList<>();
 
         if (jogos.isEmpty()) {
-            return empresas;
+            return Desenvolvedora.converterParaString(desenvolvedoras);
         }
 
-        for (Jogo jogo : jogos) {
-            if (!empresas.contains(jogo.getDesenvolvedora().toLowerCase())) {
-                empresas.add(jogo.getDesenvolvedora().toLowerCase());
-            }
-        }
+        jogos.stream()
+                .forEach(jogo -> {
+                    List<String> listaConvertida = Desenvolvedora.converterParaString(desenvolvedoras);
+                    if (!listaConvertida.contains(jogo.getDesenvolvedora())) {
+                        Desenvolvedora desenvolvedora = new Desenvolvedora(jogo.getDesenvolvedora());
+                        desenvolvedoras.add(desenvolvedora);
+                    } else {
+                        Integer index = listaConvertida.indexOf(jogo.getDesenvolvedora());
+                        Desenvolvedora desenvolvedora = desenvolvedoras.get(index);
+                        Integer quantidadeAtual = desenvolvedora.getQuantidade();
+                        desenvolvedora.setQuantidade(quantidadeAtual + 1);
+                    }
+                });
 
-        for (String empresa : empresas) {
-            Long contagem = jogos.stream()
-                    .filter(jogo -> jogo.getDesenvolvedora().equalsIgnoreCase(empresa))
-                    .count();
+        List<Desenvolvedora> desenvolvedorasOrdenadas = desenvolvedoras.stream()
+                .sorted(Comparator.comparing(Desenvolvedora::getQuantidade))
+                .toList();
 
-            quantidadeJogos.add(contagem);
-        }
+        System.out.println(desenvolvedorasOrdenadas);
 
+        List<String> top3 = Desenvolvedora.converterParaString(desenvolvedorasOrdenadas).stream()
+                .limit(3)
+                .toList();
 
-
-        return empresas;
+        return top3;
     }
-
-    /*
-    Retorna o nome das três desenvolvedoras que possuem mais jogos no catálogo, da que possui mais jogos para a que possui menos.
-    Em caso de empate na quantidade de jogos, desempate pela ordem alfabética do nome da desenvolvedora.
-    Se houver menos de três desenvolvedoras, retorna apenas as existentes.
-     */
 
     public List<Jogo> getJogos() {
         return jogos;

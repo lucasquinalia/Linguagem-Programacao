@@ -1,0 +1,10 @@
+{
+  "produto": [
+    { "id": 1, "tipo": "JOGO", "nome": "Reino Perdido", "desenvolvedora": "Pixel Forge", "categoria": "RPG", "preco": 199.90, "qtd_vendida": 1200, "jogo_base": null },
+    { "id": 2, "tipo": "DLC", "nome": "Reino Perdido: Ilhas do Norte", "desenvolvedora": "Pixel Forge", "categoria": "RPG", "preco": 49.90, "qtd_vendida": 800, "jogo_base": "Reino Perdido" },
+    { "id": 3, "tipo": "JOGO", "nome": "Turbo Mania", "desenvolvedora": "Velozes Studio", "categoria": "CORRIDA", "preco": 89.90, "qtd_vendida": 3000, "jogo_base": null },
+    { "id": 4, "tipo": "JOGO", "nome": "Gol de Placa", "desenvolvedora": "Bola Games", "categoria": "ESPORTE", "preco": 149.90, "qtd_vendida": 2500, "jogo_base": null },
+    { "id": 5, "tipo": "DLC", "nome": "Turbo Mania: Pistas Noturnas", "desenvolvedora": "Velozes Studio", "categoria": "CORRIDA", "preco": 29.90, "qtd_vendida": 1500, "jogo_base": "Turbo Mania" },
+    { "id": 6, "tipo": "JOGO", "nome": "Império de Areia", "desenvolvedora": "Pixel Forge", "categoria": "ESTRATEGIA", "preco": 0.00, "qtd_vendida": 10000, "jogo_base": null }
+  ]
+}
