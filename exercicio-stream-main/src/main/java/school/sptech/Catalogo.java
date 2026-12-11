@@ -1,7 +1,7 @@
 package school.sptech;
 
 import java.util.ArrayList;
-import java.util.Comparator;
+import java.util.Collections;
 import java.util.List;
 
 public class Catalogo {
@@ -163,37 +163,23 @@ public class Catalogo {
     }
 
     public List<String> top3EmpresasQueMaisTemJogos() {
-        List<Desenvolvedora> desenvolvedoras = new ArrayList<>();
-
-        if (jogos.isEmpty()) {
-            return Desenvolvedora.converterParaString(desenvolvedoras);
-        }
-
-        jogos.stream()
-                .forEach(jogo -> {
-                    List<String> listaConvertida = Desenvolvedora.converterParaString(desenvolvedoras);
-                    if (!listaConvertida.contains(jogo.getDesenvolvedora())) {
-                        Desenvolvedora desenvolvedora = new Desenvolvedora(jogo.getDesenvolvedora());
-                        desenvolvedoras.add(desenvolvedora);
-                    } else {
-                        Integer index = listaConvertida.indexOf(jogo.getDesenvolvedora());
-                        Desenvolvedora desenvolvedora = desenvolvedoras.get(index);
-                        Integer quantidadeAtual = desenvolvedora.getQuantidade();
-                        desenvolvedora.setQuantidade(quantidadeAtual + 1);
-                    }
-                });
-
-        List<Desenvolvedora> desenvolvedorasOrdenadas = desenvolvedoras.stream()
-                .sorted(Comparator.comparing(Desenvolvedora::getQuantidade))
+        List<String> desenvolvedoras = jogos.stream()
+                .map(jogo -> jogo.getDesenvolvedora())
                 .toList();
 
-        System.out.println(desenvolvedorasOrdenadas);
+        return desenvolvedoras.stream()
+                .distinct()
+                .sorted((desenvolvedoraA, desenvolvedoraB) -> {
+                    int frequenciaA = Collections.frequency(desenvolvedoras, desenvolvedoraA);
+                    int frequenciaB = Collections.frequency(desenvolvedoras, desenvolvedoraB);
 
-        List<String> top3 = Desenvolvedora.converterParaString(desenvolvedorasOrdenadas).stream()
+                    if (frequenciaA != frequenciaB) {
+                        return Integer.compare(frequenciaB, frequenciaA);
+                    }
+                    return desenvolvedoraA.compareToIgnoreCase(desenvolvedoraB);
+                })
                 .limit(3)
                 .toList();
-
-        return top3;
     }
 
     public List<Jogo> getJogos() {
